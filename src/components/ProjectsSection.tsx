@@ -37,22 +37,16 @@ export function ProjectsSection() {
       aria-labelledby="proyectos-heading"
     >
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-sky-700">
-              Proyectos
-            </p>
-            <h2
-              id="proyectos-heading"
-              className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl"
-            >
-              Seis piezas. Un criterio.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-zinc-600">
-            Producto propio es algo que construyo y vendo. Trabajo independiente
-            es un encargo para un cliente.
+        <div>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-sky-700">
+            Proyectos
           </p>
+          <h2
+            id="proyectos-heading"
+            className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl"
+          >
+            Seis piezas. Un criterio.
+          </h2>
         </div>
 
         <div

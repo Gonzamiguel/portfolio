@@ -6,11 +6,12 @@ export const projectCategoryLabel: Record<ProjectFilter, string> = {
   "end-to-end": "End-to-End",
 };
 
-export type ProjectAuthorship = "own-product" | "client-work";
+export type ProjectAuthorship = "own-product" | "client-work" | "case-study";
 
 export const projectAuthorshipLabel: Record<ProjectAuthorship, string> = {
-  "own-product": "Producto propio",
-  "client-work": "Trabajo independiente",
+  "own-product": "Co-founder",
+  "client-work": "Clientes",
+  "case-study": "Caso de estudio",
 };
 
 export type ProjectTrack = "all" | "data" | "dev";
@@ -73,6 +74,23 @@ export interface WorkflowStep {
   id: string;
   title: string;
   description: string;
+  stackGroup: string;
+}
+
+export interface ExperienceRole {
+  title: string;
+  company: string;
+  location: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+}
+
+export interface EducationItem {
+  title: string;
+  institution: string;
+  status?: string;
+  kind: "degree" | "course";
 }
 
 export interface SiteConfig {
@@ -111,27 +129,72 @@ export const aboutCopy = {
   first:
     "Soy estudiante avanzado de Licenciatura en Ciencia de Datos y construyo software real para clientes y empresas. No trato el modelo y la interfaz como disciplinas separadas: un análisis que no se puede operar no sirve, y un producto sin criterio de datos escala el problema.",
   second:
-    "Mi mentalidad es end-to-end. Empiezo por el cuello de botella de negocio, diseño el modelo de datos y el contrato de la API, y cierro con una interfaz que un equipo puede usar el lunes. Documentar limitaciones forma parte del entregable, no es un apéndice.",
+    "Trabajo de punta a punta: desde el diagnóstico del problema y el ordenamiento de los datos, hasta el desarrollo de la plataforma final. Me enfoco en crear software claro, robusto y fácil de implementar, asegurando siempre que cada entrega sea confiable y resuelva la necesidad concreta.",
 };
+
+export const experience: ExperienceRole[] = [
+  {
+    title: "Analista de operaciones y datos",
+    company: "Logística & Gastronomía",
+    location: "San Juan, Argentina",
+    period: "Jun. 2024 – actualidad",
+    summary:
+      "Auditoría de inventario, costos y consumo. Nexo con el sistema de comensales. Dashboards (Power BI / Looker Studio) y automatizaciones (Apps Script / n8n) para el equipo directivo.",
+    highlights: [
+      "Auditoría de inventario en campamentos y depósitos: stock físico vs. datos logísticos.",
+      "Análisis de movimientos de stock para costos, precios y planificación financiera.",
+      "Nexo técnico con el software de comensales: captura de datos para consumo y cobro.",
+      "Dashboards de KPIs en Power BI / Looker Studio para dirección.",
+      "Automatizaciones en Google Apps Script / n8n sobre planillas: menos carga manual.",
+    ],
+  },
+];
+
+export const education: EducationItem[] = [
+  {
+    title: "Licenciatura en Ciencia de Datos",
+    institution: "Universidad Siglo 21",
+    status: "Estudiante avanzado",
+    kind: "degree",
+  },
+  {
+    title: "Principios de Inteligencia Artificial",
+    institution: "Digital House",
+    kind: "course",
+  },
+  {
+    title: "Data Analytics",
+    institution: "Coderhouse",
+    kind: "course",
+  },
+  {
+    title: "Desarrollo Full Stack",
+    institution: "Coderhouse",
+    kind: "course",
+  },
+];
 
 export const workflowSteps: WorkflowStep[] = [
   {
     id: "modelado",
     title: "Modelado y Análisis",
     description:
-      "Extracción con SQL riguroso, limpieza de datos y experimentación con algoritmos de Machine Learning enfocados en métricas de negocio — recall, costo evitado, quiebre de stock — no en accuracy de notebook.",
+      "Extracción con SQL riguroso, limpieza de datos y modelado predictivo enfocado en métricas de negocio reales —reducción de costos, detección de riesgos o quiebre de stock— en lugar de métricas teóricas aisladas.",
+    stackGroup: "Data & ML",
   },
   {
     id: "ingenieria",
     title: "Ingeniería y Backend",
     description:
-      "Diseño de bases de datos relacionales, APIs seguras y pipelines automatizados. El modelo deja de vivir en un entorno local y pasa a un contrato versionado, auditable y listo para integrarse.",
+      "Diseño de bases de datos relacionales, APIs seguras y pipelines automatizados. El análisis deja de ser un script local y se convierte en un servicio estable, ordenado y listo para producción.",
+    stackGroup: "Bases de Datos & Cloud",
   },
   {
     id: "producto",
     title: "Producto e Interfaz",
     description:
-      "Plataformas web modernas, dashboards interactivos y despliegues estables. La decisión del modelo llega a quien opera el negocio, con roles, estados vacíos y una UX que no requiere un data scientist al lado.",
+      "Plataformas web modernas, dashboards interactivos y despliegues confiables. Traduzco los resultados analíticos a una interfaz clara, intuitiva y funcional para que cualquier persona del equipo tome decisiones ágiles sin fricción.",
+    stackGroup: "Desarrollo & Web",
   },
 ];
 
@@ -145,6 +208,7 @@ export const techStacks: TechStack[] = [
       "SQL avanzado",
       "Streamlit",
       "Power BI",
+      "Looker Studio",
     ],
   },
   {
@@ -153,7 +217,7 @@ export const techStacks: TechStack[] = [
   },
   {
     group: "Bases de Datos & Cloud",
-    items: ["PostgreSQL", "Supabase", "Firebase", "Git"],
+    items: ["PostgreSQL", "Supabase", "Firebase", "Git", "n8n", "Apps Script"],
   },
 ];
 
@@ -170,7 +234,7 @@ export const projects: Project[] = [
     ],
     tags: ["#MachineLearning", "#SQL", "#ScikitLearn", "#CreditRisk"],
     filter: "data-ml",
-    authorship: "client-work",
+    authorship: "case-study",
     authorshipNote:
       "Trabajo independiente. Lo entregué para un cliente; no es un producto que yo comercialice.",
     metric: "+18% recall",
@@ -208,7 +272,7 @@ WHERE days_past_due >= 30
     ],
     tags: ["#Forecasting", "#SQL", "#Python", "#Retail"],
     filter: "data-ml",
-    authorship: "client-work",
+    authorship: "case-study",
     authorshipNote:
       "Trabajo independiente. Lo entregué para un cliente; no es un producto que yo comercialice.",
     metric: "-27% stockouts",
@@ -244,7 +308,7 @@ WHERE week >= CURRENT_DATE - INTERVAL '18 months';`,
     ],
     tags: ["#MachineLearning", "#Nextjs", "#SQL", "#XGBoost"],
     filter: "end-to-end",
-    authorship: "client-work",
+    authorship: "case-study",
     authorshipNote:
       "Trabajo independiente. Lo entregué para un cliente; no es un producto que yo comercialice.",
     metric: "+22% retención",

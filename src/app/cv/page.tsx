@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/cv/PrintButton";
-import { projects, siteConfig } from "@/data/portfolioData";
+import {
+  education,
+  experience,
+  projects,
+  siteConfig,
+} from "@/data/portfolioData";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -36,6 +41,45 @@ export default function CvPage() {
             {siteConfig.email} · GitHub · LinkedIn
           </p>
         </header>
+
+        <section className="mt-8">
+          <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">
+            Experiencia
+          </h2>
+          <ul className="mt-3 space-y-5">
+            {experience.map((role) => (
+              <li key={`${role.company}-${role.period}`}>
+                <p className="text-sm font-semibold">{role.title}</p>
+                <p className="text-sm text-zinc-600">
+                  {role.company} · {role.location}
+                </p>
+                <p className="font-mono text-xs text-zinc-400">{role.period}</p>
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-zinc-600">
+                  {role.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">
+            Educación
+          </h2>
+          <ul className="mt-3 space-y-3">
+            {education.map((item) => (
+              <li key={`${item.title}-${item.institution}`}>
+                <p className="text-sm font-semibold">{item.title}</p>
+                <p className="text-sm text-zinc-600">
+                  {item.institution}
+                  {item.status ? ` · ${item.status}` : ""}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="mt-8">
           <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">

@@ -67,9 +67,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">
             {project.lede}
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-500">
-            {project.authorshipNote}
-          </p>
           <p
             className={`mt-6 font-mono text-2xl font-semibold ${
               isProduction ? "text-emerald-700" : "text-sky-700"

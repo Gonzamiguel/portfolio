@@ -1,5 +1,7 @@
 import {
   aboutCopy,
+  education,
+  experience,
   projectAuthorshipLabel,
   projectCategoryLabel,
   projects,
@@ -44,7 +46,20 @@ Nombre: ${siteConfig.name}
 Identidad: ${siteConfig.identityBadge}
 Headline: ${siteConfig.headline}
 Síntesis: ${siteConfig.subheadline}
-Formación: Estudiante avanzado de Licenciatura en Ciencia de Datos. Construye software real para clientes y empresas.
+Formación:
+${education
+  .map(
+    (item) =>
+      `- ${item.title} · ${item.institution}${item.status ? ` · ${item.status}` : ""}`,
+  )
+  .join("\n")}
+Experiencia laboral (relación de dependencia):
+${experience
+  .map(
+    (role) =>
+      `- ${role.title} · ${role.company} · ${role.location} · ${role.period}\n  ${role.summary}\n${role.highlights.map((item) => `  • ${item}`).join("\n")}`,
+  )
+  .join("\n")}
 Sobre él:
 ${aboutCopy.first}
 ${aboutCopy.second}
@@ -66,9 +81,9 @@ ${pieces}
 
 Clasificación para recruiters:
 - Data: scoring de mora, forecast de demanda, plataforma de retención B2B.
-- Desarrollo: Municipalidad de Calingasta (trabajo independiente), Lumino Campus (producto propio), Orvium Studio (empresa propia con Tomás Zalazar y Patrick Ordoñez), retención B2B (trabajo independiente).
+- Desarrollo: Municipalidad de Calingasta (Clientes), Lumino Campus (Co-founder), Orvium Studio (Co-founder, con Tomás Zalazar y Patrick Ordoñez), retención B2B (Caso de estudio).
 - End-to-End (aparece en ambos): Plataforma de retención B2B (modelo XGBoost + webapp Next.js).
-- Productos propios: Lumino Campus (dueño) y Orvium Studio (estudio con 2 socios). El resto son encargos independientes.
+- Co-founder: Lumino Campus y Orvium Studio (estudio con 2 socios). Clientes: Calingasta. Caso de estudio: scoring de mora, forecast de demanda y retención B2B.
 `.trim();
 }
 
@@ -109,8 +124,8 @@ export function answerFromKnowledge(query: string): string {
 
   if (/\b(cv|resume|curriculum)\b/i.test(q)) {
     return en
-      ? `The CV is at ${siteConfig.cvUrl}. It summarizes the same five projects you see on the site.`
-      : `El CV está en ${siteConfig.cvUrl}. Resume las mismas cinco piezas del portfolio.`;
+      ? `The CV is at ${siteConfig.cvUrl}. It lists employment, education and the same projects as the site.`
+      : `El CV está en ${siteConfig.cvUrl}. Incluye empleo, educación y las mismas piezas del portfolio.`;
   }
 
   if (/(stack|tecnolog|python|next|sql|herramient)/i.test(q)) {
@@ -156,10 +171,22 @@ export function answerFromKnowledge(query: string): string {
       : `Cinco piezas curadas: ${list}. Pedime una y bajo al detalle.`;
   }
 
-  if (/(formaci|estudi|licenc|university|degree|data scientist|quién|quien|who is|about)/i.test(q)) {
+  if (
+    /(emple|laboral|relación de dependencia|relacion de dependencia|logístic|logistic|gastronom|inventario|power bi|n8n)/i.test(
+      q,
+    )
+  ) {
+    const role = experience[0];
     return en
-      ? `${siteConfig.name} is an advanced Data Science undergrad who ships real software. ${siteConfig.headline} ${aboutCopy.second}`
-      : `${siteConfig.name} es estudiante avanzado de Licenciatura en Ciencia de Datos y construye software real. ${siteConfig.headline} ${aboutCopy.second}`;
+      ? `Employment (since Jun 2024): ${role.title} at ${role.company}, ${role.location}. ${role.summary} Education: B.S. in Data Science at Universidad Siglo 21 (in progress), plus Digital House and Coderhouse courses.`
+      : `Empleo (desde jun. 2024): ${role.title} en ${role.company}, ${role.location}. ${role.summary} Formación: Lic. en Ciencia de Datos en Universidad Siglo 21 (en curso), más cursos en Digital House y Coderhouse.`;
+  }
+
+  if (/(formaci|estudi|licenc|university|degree|siglo|coder|digital house|data scientist|quién|quien|who is|about)/i.test(q)) {
+    const role = experience[0];
+    return en
+      ? `${siteConfig.name} is a Data Science undergrad at Universidad Siglo 21 and ${role.title} at ${role.company} since Jun 2024. ${aboutCopy.second}`
+      : `${siteConfig.name} cursa Licenciatura en Ciencia de Datos en Universidad Siglo 21 y es ${role.title} en ${role.company} desde jun. 2024. ${aboutCopy.second}`;
   }
 
   return en
