@@ -77,6 +77,24 @@ body {
   }
 }
 
+.gastro-app {
+  --ga-cream: #f3e6d4;
+  --ga-paper: #fff8f1;
+  --ga-espresso: #1c1410;
+  --ga-ink: #3a2a20;
+  --ga-muted: #7a6454;
+  --ga-line: #e6d5c0;
+  --ga-terracotta: #c24e32;
+  --ga-terracotta-dark: #a33c24;
+  --ga-olive: #4f5d3a;
+  background-color: var(--ga-cream);
+  color: var(--ga-espresso);
+}
+
+.gastro-app .font-display {
+  font-family: var(--font-ga-display), ui-serif, Georgia, serif;
+}
+
 @media print {
   .no-print {
     display: none !important;

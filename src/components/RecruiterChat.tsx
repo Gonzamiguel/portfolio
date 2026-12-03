@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, Send, Sparkles, X } from "lucide-react";
 
 interface ChatMessage {
@@ -16,6 +17,7 @@ const starters = [
 ];
 
 export function RecruiterChat() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
@@ -81,6 +83,8 @@ export function RecruiterChat() {
     event.preventDefault();
     void send(input);
   }
+
+  if (pathname?.startsWith("/negocios")) return null;
 
   return (
     <div className="no-print">
